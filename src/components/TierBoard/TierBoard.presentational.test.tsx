@@ -45,6 +45,19 @@ describe('TierRow', () => {
     fireEvent.keyDown(input, { key: 'Enter' });
     expect(onEditItem).toHaveBeenCalledWith('a1', 'Alpha Prime');
   });
+
+  test('does not commit edit when Escape is pressed then blur fires', () => {
+    const onEditItem = vi.fn();
+    renderWithDnd(
+      <TierRow tierId="A" items={items} onEditItem={onEditItem} onDeleteItem={vi.fn()} />
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Edit Alpha' }));
+    const input = screen.getByLabelText('Edit text for Alpha');
+    fireEvent.change(input, { target: { value: 'Alpha Prime' } });
+    fireEvent.keyDown(input, { key: 'Escape' });
+    fireEvent.blur(input);
+    expect(onEditItem).not.toHaveBeenCalled();
+  });
 });
 
 describe('ItemPool', () => {

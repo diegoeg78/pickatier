@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useDraggable } from '@dnd-kit/core';
 import type { Item } from '../../data/types';
 
@@ -11,12 +11,17 @@ interface ItemChipProps {
 export default function ItemChip({ item, onEdit, onDelete }: ItemChipProps) {
   const [isEditing, setIsEditing] = useState(false);
   const [draftText, setDraftText] = useState(item.text);
+  const cancelledRef = useRef(false);
   const { attributes, listeners, setNodeRef, transform } = useDraggable({ id: item.id });
   const style = transform
     ? { transform: `translate3d(${transform.x}px, ${transform.y}px, 0)` }
     : undefined;
 
   function commitEdit() {
+    if (cancelledRef.current) {
+      cancelledRef.current = false;
+      return;
+    }
     const trimmed = draftText.trim();
     if (trimmed && trimmed !== item.text) onEdit(trimmed);
     setIsEditing(false);
@@ -34,6 +39,7 @@ export default function ItemChip({ item, onEdit, onDelete }: ItemChipProps) {
           onKeyDown={(e) => {
             if (e.key === 'Enter') commitEdit();
             if (e.key === 'Escape') {
+              cancelledRef.current = true;
               setDraftText(item.text);
               setIsEditing(false);
             }
