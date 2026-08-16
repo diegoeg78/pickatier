@@ -1,0 +1,708 @@
+/*
+ * Pickatier global styles — "The Reliquary". See tokens.css for the
+ * design rationale. Rank reads as descending light: the S row is a
+ * gilded reliquary, F is the void. Gold is rationed to S, focus, and
+ * primary actions so it keeps its value.
+ */
+
+/* ---------- Base ---------- */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--type-body);
+  color: var(--moon);
+  background:
+    radial-gradient(900px 520px at 50% 6%, rgba(95, 127, 191, 0.14), transparent 62%),
+    radial-gradient(720px 520px at 12% 92%, rgba(157, 134, 217, 0.08), transparent 60%),
+    linear-gradient(180deg, var(--nightfall), var(--void));
+  background-color: var(--void);
+  background-attachment: fixed;
+}
+
+/* One faint arcane ring behind everything — depth, not decoration. */
+body::before {
+  content: '';
+  position: fixed;
+  top: 46%;
+  left: 50%;
+  width: 92vmin;
+  height: 92vmin;
+  border: 1px solid rgba(232, 196, 104, 0.05);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+}
+
+h1 {
+  font-family: var(--type-display);
+  font-weight: 600;
+  color: var(--moon);
+}
+
+button {
+  font-family: var(--type-body);
+  cursor: pointer;
+}
+
+input {
+  font-family: var(--type-body);
+  font-size: 0.95rem;
+  color: var(--moon);
+  background: rgba(11, 14, 26, 0.6);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-chip);
+  padding: var(--space-2) var(--space-3);
+  transition: border-color var(--dur) var(--ease-out);
+}
+
+input:focus {
+  border-color: rgba(232, 196, 104, 0.6);
+}
+
+input::placeholder {
+  color: var(--mist);
+  opacity: 0.8;
+}
+
+:focus-visible {
+  outline: 2px solid var(--aurum);
+  outline-offset: 2px;
+}
+
+/* Primary actions: gilded ghost plates — gold ink, not gold fill */
+.print-button,
+.add-item-inline button,
+.new-subtopic-form button {
+  font-family: var(--type-display);
+  font-variant: small-caps;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--aurum);
+  background: transparent;
+  border: 1px solid rgba(232, 196, 104, 0.45);
+  border-radius: var(--radius-chip);
+  padding: var(--space-2) var(--space-4);
+  transition: background-color var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out),
+    box-shadow var(--dur) var(--ease-out);
+}
+
+.print-button:hover,
+.add-item-inline button:hover,
+.new-subtopic-form button:hover {
+  background: rgba(232, 196, 104, 0.1);
+  border-color: rgba(232, 196, 104, 0.8);
+  box-shadow: var(--glow-gold);
+}
+
+/* Back navigation: a quiet moonlit ghost */
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: var(--space-4);
+  font-family: var(--type-display);
+  font-variant: small-caps;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--mist);
+  background: transparent;
+  border: 1px solid rgba(139, 150, 179, 0.3);
+  border-radius: var(--radius-chip);
+  padding: var(--space-1) var(--space-3);
+  transition: color var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out);
+}
+
+.back-button:hover {
+  color: var(--moon);
+  border-color: rgba(201, 212, 232, 0.5);
+}
+
+/* Shared flourish: a short gold gradient line under major titles */
+.home h1::after,
+.topic-screen h1::after,
+.board-header__title::after {
+  content: '';
+  display: block;
+  width: 4.5rem;
+  height: 1px;
+  margin-top: var(--space-3);
+  background: linear-gradient(90deg, var(--aurum), rgba(232, 196, 104, 0));
+}
+
+/* ---------- Home ---------- */
+
+.home {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-6);
+  padding: var(--space-6) var(--space-4);
+  text-align: center;
+}
+
+/* The sigil: two nested squares and a point of light, drawn in CSS */
+.sigil {
+  position: relative;
+  width: 44px;
+  height: 44px;
+}
+
+.sigil::before,
+.sigil::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.sigil::before {
+  border: 1px solid rgba(232, 196, 104, 0.55);
+  transform: rotate(45deg);
+}
+
+.sigil::after {
+  inset: 9px;
+  border: 1px solid rgba(201, 212, 232, 0.35);
+  transform: rotate(45deg);
+  background: radial-gradient(circle at 50% 50%, rgba(232, 196, 104, 0.5), transparent 55%);
+}
+
+.home h1 {
+  margin: 0;
+  font-variant: small-caps;
+  font-size: clamp(2.75rem, 8vw, 4.25rem);
+  letter-spacing: 0.14em;
+  line-height: 1.1;
+}
+
+.home h1::after {
+  margin-inline: auto;
+  background: linear-gradient(
+    90deg,
+    rgba(232, 196, 104, 0),
+    var(--aurum),
+    rgba(232, 196, 104, 0)
+  );
+  width: 9rem;
+}
+
+.home__subtitle {
+  margin: calc(-1 * var(--space-4)) 0 0;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  color: var(--mist);
+}
+
+.home__topics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-4);
+  width: min(100%, 58rem);
+}
+
+.topic-card {
+  position: relative;
+  font-family: var(--type-display);
+  font-variant: small-caps;
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--moon);
+  background: var(--panel);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-card);
+  padding: var(--space-6) var(--space-4);
+  box-shadow: var(--shadow-card);
+  transition: transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out), background-color var(--dur) var(--ease-out);
+}
+
+/* An unlit seam that ignites on approach */
+.topic-card::after {
+  content: '';
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(232, 196, 104, 0),
+    rgba(232, 196, 104, 0.25),
+    rgba(232, 196, 104, 0)
+  );
+  transition: opacity var(--dur) var(--ease-out);
+}
+
+.topic-card:hover {
+  transform: translateY(-3px);
+  background: var(--panel-high);
+  border-color: rgba(201, 212, 232, 0.35);
+  box-shadow: var(--shadow-lift);
+}
+
+.topic-card:hover::after {
+  background: linear-gradient(
+    90deg,
+    rgba(232, 196, 104, 0),
+    rgba(232, 196, 104, 0.7),
+    rgba(232, 196, 104, 0)
+  );
+}
+
+/* ---------- Topic screen ---------- */
+
+.topic-screen {
+  width: min(100%, 48rem);
+  margin-inline: auto;
+  padding: var(--space-6) var(--space-4);
+}
+
+.topic-screen h1 {
+  margin: 0 0 var(--space-5);
+  font-variant: small-caps;
+  font-size: clamp(2rem, 6vw, 3rem);
+  letter-spacing: 0.08em;
+}
+
+.subtopic-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+}
+
+.subtopic-tabs__tab {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--moon);
+  background: var(--panel);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-chip);
+  padding: var(--space-2) var(--space-4);
+  transition: background-color var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-out);
+}
+
+.subtopic-tabs__tab:hover {
+  background: var(--panel-high);
+  border-color: rgba(201, 212, 232, 0.35);
+  transform: translateY(-1px);
+}
+
+.new-subtopic-form {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.new-subtopic-form input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---------- Tier board ---------- */
+
+.tier-board {
+  width: min(100%, 68rem);
+  margin-inline: auto;
+  padding: var(--space-5) var(--space-4) var(--space-6);
+}
+
+.print-button {
+  position: fixed;
+  top: var(--space-4);
+  right: var(--space-4);
+  z-index: 10;
+}
+
+.board-header {
+  margin-bottom: var(--space-5);
+}
+
+.board-header__topic {
+  margin: 0 0 var(--space-1);
+  font-family: var(--type-display);
+  font-variant: small-caps;
+  font-size: 0.9rem;
+  letter-spacing: 0.22em;
+  color: var(--mist);
+}
+
+.board-header__title {
+  margin: 0;
+  font-variant: small-caps;
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  letter-spacing: 0.06em;
+}
+
+.tier-board__rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.tier-row {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  min-height: 64px;
+}
+
+/* Orders of enchantment: each tier's spine color (--order), letter ink
+   (--order-ink, floored for legibility on the dark ground), and glow.
+   The lower orders' spines fade toward the void while their letters stay
+   readable — the descent is told by the spine and the dimming glow. */
+.tier-row--S { --order: var(--order-s); --order-ink: var(--order-s); --order-glow: rgba(232, 196, 104, 0.35); }
+.tier-row--A { --order: var(--order-a); --order-ink: var(--order-a); --order-glow: rgba(201, 212, 232, 0.3); }
+.tier-row--B { --order: var(--order-b); --order-ink: var(--order-b); --order-glow: rgba(157, 134, 217, 0.3); }
+.tier-row--C { --order: var(--order-c); --order-ink: var(--order-c); --order-glow: rgba(95, 127, 191, 0.3); }
+.tier-row--D { --order: var(--order-d); --order-ink: #8a93a8; --order-glow: rgba(139, 150, 179, 0.22); }
+.tier-row--E { --order: var(--order-e); --order-ink: #7a8299; --order-glow: rgba(139, 150, 179, 0.18); }
+.tier-row--F { --order: var(--order-f); --order-ink: #666e85; --order-glow: rgba(139, 150, 179, 0.14); }
+
+.tier-row__label {
+  display: grid;
+  place-items: center;
+  font-family: var(--type-display);
+  font-size: 1.9rem;
+  font-weight: 600;
+  color: var(--order-ink);
+  text-shadow: 0 0 14px var(--order-glow);
+  background: rgba(11, 14, 26, 0.55);
+  border: 1px solid var(--hairline);
+  border-right: none;
+  border-radius: var(--radius-card) 0 0 var(--radius-card);
+  box-shadow: inset 3px 0 0 var(--order);
+}
+
+.tier-row__items {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: rgba(26, 33, 56, 0.55);
+  border: 1px solid var(--hairline);
+  border-left: none;
+  border-radius: 0 var(--radius-card) var(--radius-card) 0;
+  transition: background-color var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out);
+}
+
+/* An item entering an order: the row answers with its own light.
+   The ring uses --order-ink so feedback stays visible on the dim orders. */
+.tier-row--over .tier-row__items {
+  background: rgba(33, 42, 71, 0.75);
+  box-shadow: inset 0 0 0 1px var(--order-ink), inset 0 0 28px var(--order-glow);
+}
+
+/* ---------- The reliquary: S stands apart ---------- */
+
+.tier-row--S {
+  position: relative;
+  border-radius: var(--radius-card);
+  border: 1px solid rgba(232, 196, 104, 0.5);
+  animation: aura var(--dur-slow) ease-in-out infinite alternate;
+}
+
+/* Inner hairline of the double frame */
+.tier-row--S::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(232, 196, 104, 0.16);
+  border-radius: 5px;
+  pointer-events: none;
+}
+
+.tier-row--S .tier-row__label,
+.tier-row--S .tier-row__items {
+  border-color: transparent;
+}
+
+@keyframes aura {
+  from {
+    box-shadow: 0 0 14px rgba(232, 196, 104, 0.1);
+  }
+  to {
+    box-shadow: 0 0 26px rgba(232, 196, 104, 0.24);
+  }
+}
+
+/* Two motes of light adrift in the gold */
+.tier-row--S .tier-row__items {
+  position: relative;
+}
+
+.tier-row--S .tier-row__items::before,
+.tier-row--S .tier-row__items::after {
+  content: '';
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 233, 168, 0.8), rgba(232, 196, 104, 0) 70%);
+  pointer-events: none;
+}
+
+.tier-row--S .tier-row__items::before {
+  top: 30%;
+  right: 12%;
+  animation: drift 11s ease-in-out infinite alternate;
+}
+
+.tier-row--S .tier-row__items::after {
+  bottom: 25%;
+  right: 28%;
+  animation: drift 14s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes drift {
+  from {
+    transform: translate(0, 0);
+    opacity: 0.7;
+  }
+  to {
+    transform: translate(-18px, -8px);
+    opacity: 0.25;
+  }
+}
+
+/* ---------- Item pool ---------- */
+
+.tier-board__pool {
+  margin-top: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.item-pool {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: var(--space-2);
+  min-height: 6rem;
+  padding: var(--space-3);
+  background: rgba(11, 14, 26, 0.5);
+  border: 1px dashed rgba(139, 150, 179, 0.3);
+  border-radius: var(--radius-card);
+  transition: border-color var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out);
+}
+
+.item-pool--over {
+  border-color: rgba(232, 196, 104, 0.7);
+  border-style: solid;
+  box-shadow: inset 0 0 24px rgba(232, 196, 104, 0.1);
+}
+
+.add-item-inline {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.add-item-inline input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---------- Item cards ---------- */
+
+.item-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: 0.9rem;
+  color: var(--moon);
+  background: #1e2740;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-chip);
+  padding: var(--space-1) var(--space-2);
+  box-shadow: var(--shadow-card);
+  cursor: grab;
+  touch-action: none;
+  transition: transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out), background-color var(--dur) var(--ease-out);
+}
+
+.item-chip:hover {
+  transform: translateY(-2px);
+  background: var(--panel-high);
+  border-color: rgba(201, 212, 232, 0.35);
+  box-shadow: var(--shadow-lift);
+}
+
+/* While held: the card takes the light with it (z-index keeps it visible
+   crossing row bounds — do not remove) */
+.item-chip:active {
+  position: relative;
+  z-index: 10;
+  cursor: grabbing;
+  border-color: rgba(232, 196, 104, 0.7);
+  box-shadow: var(--shadow-lift), var(--glow-gold-strong);
+}
+
+.item-chip__text {
+  padding-inline: var(--space-1);
+}
+
+.item-chip > button {
+  font-size: 0.8rem;
+  line-height: 1;
+  color: var(--mist);
+  background: transparent;
+  border: none;
+  border-radius: 3px;
+  padding: 2px 4px;
+  opacity: 0.5;
+  transition: opacity var(--dur) var(--ease-out), color var(--dur) var(--ease-out);
+}
+
+.item-chip:hover > button,
+.item-chip:focus-within > button {
+  opacity: 1;
+}
+
+.item-chip > button:hover {
+  color: var(--aurum);
+}
+
+.item-chip--editing {
+  padding: 2px;
+}
+
+.item-chip--editing input {
+  font-size: 0.9rem;
+  padding: var(--space-1) var(--space-2);
+  border-color: rgba(232, 196, 104, 0.6);
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 480px) {
+  .tier-board {
+    padding-inline: var(--space-2);
+  }
+
+  .tier-row {
+    grid-template-columns: 48px 1fr;
+    min-height: 56px;
+  }
+
+  .tier-row__label {
+    font-size: 1.4rem;
+  }
+
+  .print-button {
+    top: var(--space-2);
+    right: var(--space-2);
+    padding: var(--space-1) var(--space-3);
+  }
+
+  /* Keep the fixed print button clear of the board title */
+  .board-header {
+    padding-right: 5.5rem;
+  }
+
+  body::before {
+    display: none;
+  }
+}
+
+/* ---------- Motion preferences ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .tier-row--S .tier-row__items::before,
+  .tier-row--S .tier-row__items::after {
+    display: none;
+  }
+}
+
+/* ---------- Print harmonization ----------
+   print.css (imported after this file) owns visibility; this block turns
+   the night palette back into ink on paper. */
+
+@media print {
+  body {
+    background: #fff;
+  }
+
+  body::before {
+    display: none;
+  }
+
+  .tier-board {
+    padding: 0;
+  }
+
+  .board-header__topic,
+  .board-header__title {
+    color: #000;
+  }
+
+  .board-header__title::after {
+    background: #000;
+  }
+
+  .tier-row--S {
+    animation: none;
+    box-shadow: none;
+    border-color: var(--order-s);
+  }
+
+  .tier-row--S .tier-row__items::before,
+  .tier-row--S .tier-row__items::after {
+    display: none;
+  }
+
+  .tier-row__label {
+    background: #fff;
+    border: 1px solid #000;
+    border-right: none;
+    color: var(--order);
+    text-shadow: none;
+    box-shadow: inset 3px 0 0 var(--order);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .tier-row--F .tier-row__label,
+  .tier-row--E .tier-row__label {
+    color: #444;
+  }
+
+  .tier-row__items {
+    background: #fff;
+    border: 1px solid #000;
+    border-left: none;
+    box-shadow: none;
+  }
+
+  .item-chip {
+    color: #000;
+    background: #fff;
+    border-color: #000;
+    box-shadow: none;
+  }
+}

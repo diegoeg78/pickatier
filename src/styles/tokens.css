@@ -1,0 +1,64 @@
+/*
+ * Pickatier design tokens — "The Reliquary"
+ *
+ * The board is an arcane artifact: a midnight-indigo field on which each
+ * tier is an order of enchantment. Rank is encoded as descending light —
+ * S is gilded radiance, F is the void — rather than a rainbow. Gold is
+ * spent almost nowhere except the S tier and focus states, so it stays
+ * expensive.
+ *
+ * Fonts are system stacks on purpose: the app is client-only with no
+ * network calls, so no font CDN. Garamond carries the ancient register;
+ * Segoe UI carries everything read at speed.
+ */
+
+:root {
+  /* The night field */
+  --void: #0b0e1a;      /* deepest ground, page edges */
+  --nightfall: #131a30; /* primary indigo field */
+  --panel: #1a2138;     /* raised dark-glass panels */
+  --panel-high: #212a47;/* hover / lifted panels */
+  --hairline: rgba(201, 212, 232, 0.14); /* moonlit 1px edges */
+
+  /* Light */
+  --moon: #c9d4e8;      /* primary text — moonlit silver */
+  --mist: #8b96b3;      /* secondary text */
+  --aurum: #e8c468;     /* gold — S tier, focus, the precious accent */
+  --aurum-bright: #ffe9a8;
+  --aurum-deep: #9c7a2e;
+
+  /* Orders of enchantment, S → F: radiance descending into void */
+  --order-s: #e8c468;   /* gilded */
+  --order-a: #c9d4e8;   /* moonlit */
+  --order-b: #9d86d9;   /* twilight violet */
+  --order-c: #5f7fbf;   /* arcane blue */
+  --order-d: #5a6478;   /* steel dusk */
+  --order-e: #3e4457;   /* umbra */
+  --order-f: #2a2e3f;   /* void */
+
+  /* Type roles */
+  --type-display: Garamond, 'EB Garamond', 'Palatino Linotype', Palatino, Georgia, serif;
+  --type-body: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+
+  /* Spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+
+  /* Shape & depth */
+  --radius-card: 8px;
+  --radius-chip: 6px;
+  --shadow-card: 0 2px 8px rgba(4, 6, 14, 0.5);
+  --shadow-lift: 0 8px 24px rgba(4, 6, 14, 0.6);
+  --glow-gold: 0 0 18px rgba(232, 196, 104, 0.18);
+  --glow-gold-strong: 0 0 24px rgba(232, 196, 104, 0.32);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --dur: 180ms;
+  --dur-slow: 8s; /* the S-tier aura breath */
+}
