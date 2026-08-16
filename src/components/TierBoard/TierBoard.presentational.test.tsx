@@ -58,6 +58,26 @@ describe('TierRow', () => {
     fireEvent.blur(input);
     expect(onEditItem).not.toHaveBeenCalled();
   });
+
+  test('commits a later edit after a prior edit was cancelled with Escape (no blur in between)', () => {
+    const onEditItem = vi.fn();
+    renderWithDnd(
+      <TierRow tierId="A" items={items} onEditItem={onEditItem} onDeleteItem={vi.fn()} />
+    );
+    // First edit: enter edit mode, cancel with Escape. Escape unmounts the
+    // input directly (no blur fires in real browsers), leaving a stale
+    // "cancelled" flag if it isn't reset on the next edit's entry.
+    fireEvent.click(screen.getByRole('button', { name: 'Edit Alpha' }));
+    fireEvent.keyDown(screen.getByLabelText('Edit text for Alpha'), { key: 'Escape' });
+
+    // Second edit: re-enter edit mode, change text, commit with Enter.
+    fireEvent.click(screen.getByRole('button', { name: 'Edit Alpha' }));
+    const input = screen.getByLabelText('Edit text for Alpha');
+    fireEvent.change(input, { target: { value: 'Alpha Prime' } });
+    fireEvent.keyDown(input, { key: 'Enter' });
+
+    expect(onEditItem).toHaveBeenCalledWith('a1', 'Alpha Prime');
+  });
 });
 
 describe('ItemPool', () => {

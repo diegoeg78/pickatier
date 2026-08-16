@@ -56,6 +56,7 @@ export default function ItemChip({ item, onEdit, onDelete }: ItemChipProps) {
         type="button"
         aria-label={`Edit ${item.text}`}
         onClick={() => {
+          cancelledRef.current = false;
           setDraftText(item.text);
           setIsEditing(true);
         }}
