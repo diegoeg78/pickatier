@@ -1,5 +1,6 @@
 import type { DragEndEvent } from '@dnd-kit/core';
 import { DndContext } from '@dnd-kit/core';
+import { getTopic } from '../../data/seedData';
 import { TIER_IDS } from '../../data/types';
 import type { Item } from '../../data/types';
 import { useTopicState } from '../../hooks/useTopicState';
@@ -16,8 +17,11 @@ interface TierBoardProps {
 }
 
 export default function TierBoard({ topicId, subtopicId, onBack }: TierBoardProps) {
-  const { getItems, getPlacement, setPlacement, addItem, editItem, deleteItem } =
+  const { subtopics, getItems, getPlacement, setPlacement, addItem, editItem, deleteItem } =
     useTopicState(topicId);
+
+  const topicName = getTopic(topicId)?.name;
+  const subtopicName = subtopics.find((s) => s.id === subtopicId)?.name;
 
   const items = getItems(subtopicId);
   const itemsByTier: Record<string, Item[]> = Object.fromEntries(TIER_IDS.map((t) => [t, []]));
@@ -41,6 +45,10 @@ export default function TierBoard({ topicId, subtopicId, onBack }: TierBoardProp
           ← Subtopics
         </button>
         <PrintButton />
+        <header className="board-header">
+          {topicName && <p className="board-header__topic">{topicName}</p>}
+          {subtopicName && <h1 className="board-header__title">{subtopicName}</h1>}
+        </header>
         <div className="tier-board__rows">
           {TIER_IDS.map((tierId) => (
             <TierRow
