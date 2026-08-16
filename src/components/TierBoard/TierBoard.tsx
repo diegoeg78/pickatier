@@ -1,0 +1,62 @@
+import type { DragEndEvent } from '@dnd-kit/core';
+import { DndContext } from '@dnd-kit/core';
+import { TIER_IDS } from '../../data/types';
+import type { Item } from '../../data/types';
+import { useTopicState } from '../../hooks/useTopicState';
+import { resolveDropPlacement } from './dragHandlers';
+import TierRow from './TierRow';
+import ItemPool from './ItemPool';
+import AddItemInline from './AddItemInline';
+import PrintButton from './PrintButton';
+
+interface TierBoardProps {
+  topicId: string;
+  subtopicId: string;
+}
+
+export default function TierBoard({ topicId, subtopicId }: TierBoardProps) {
+  const { getItems, getPlacement, setPlacement, addItem, editItem, deleteItem } =
+    useTopicState(topicId);
+
+  const items = getItems(subtopicId);
+  const itemsByTier: Record<string, Item[]> = Object.fromEntries(TIER_IDS.map((t) => [t, []]));
+  const poolItems: Item[] = [];
+  for (const item of items) {
+    const placement = getPlacement(subtopicId, item.id);
+    if (placement === 'pool') poolItems.push(item);
+    else itemsByTier[placement].push(item);
+  }
+
+  function handleDragEnd(event: DragEndEvent) {
+    const placement = resolveDropPlacement(event.over?.id ?? null);
+    if (!placement) return;
+    setPlacement(subtopicId, String(event.active.id), placement);
+  }
+
+  return (
+    <DndContext onDragEnd={handleDragEnd}>
+      <div className="tier-board">
+        <PrintButton />
+        <div className="tier-board__rows">
+          {TIER_IDS.map((tierId) => (
+            <TierRow
+              key={tierId}
+              tierId={tierId}
+              items={itemsByTier[tierId]}
+              onEditItem={(itemId, text) => editItem(subtopicId, itemId, text)}
+              onDeleteItem={(itemId) => deleteItem(subtopicId, itemId)}
+            />
+          ))}
+        </div>
+        <div className="tier-board__pool">
+          <ItemPool
+            items={poolItems}
+            onEditItem={(itemId, text) => editItem(subtopicId, itemId, text)}
+            onDeleteItem={(itemId) => deleteItem(subtopicId, itemId)}
+          />
+          <AddItemInline onAdd={(text) => addItem(subtopicId, text)} />
+        </div>
+      </div>
+    </DndContext>
+  );
+}
