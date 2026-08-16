@@ -1,0 +1,21 @@
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .tier-board,
+  .tier-board * {
+    visibility: visible;
+  }
+
+  .tier-board {
+    position: absolute;
+    inset: 0;
+  }
+
+  .print-button,
+  .add-item-inline,
+  .item-chip button {
+    display: none !important;
+  }
+}
