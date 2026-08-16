@@ -15,7 +15,8 @@
 
   .print-button,
   .add-item-inline,
-  .item-chip button {
+  .item-chip button,
+  .tier-board__pool {
     display: none !important;
   }
 }
