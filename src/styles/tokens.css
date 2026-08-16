@@ -1,0 +1,63 @@
+/*
+ * Pickatier design tokens — "The Appraiser's Bench"
+ *
+ * A tier list is an act of appraisal, so the board borrows the material
+ * world of valuation: a jeweler's-felt surface, paper tags for items, and
+ * the S→F ladder rendered as metals of descending worth — gold, silver,
+ * bronze, pewter, iron, gunmetal, lead. Rank is encoded in material, not
+ * in a rainbow.
+ *
+ * Fonts are system stacks on purpose: the app is client-only with no
+ * network calls, so no font CDN.
+ */
+
+:root {
+  /* Surfaces */
+  --felt: #33413a;        /* jeweler's felt — the bench */
+  --felt-deep: #2a362f;   /* page edges, gradients */
+  --felt-well: #253028;   /* inset trays (item pool) */
+  --paper: #f2ede2;       /* tag paper — chips, cards */
+  --paper-shade: #e3dbc8; /* paper in shadow, hover fills */
+  --ink: #211f1a;         /* ledger ink */
+  --ink-soft: #56513f;    /* secondary ink */
+  --linen: #d8d2c2;       /* light text on felt */
+
+  /* Accent — gilding */
+  --gilt: #d9a63f;
+  --gilt-bright: #f0c96a;
+  --gilt-deep: #a87a22;
+
+  /* The ladder of worth, S → F */
+  --metal-s: #d9a63f; /* gold */
+  --metal-a: #c3c6cb; /* silver */
+  --metal-b: #ad7a48; /* bronze */
+  --metal-c: #979c8b; /* pewter */
+  --metal-d: #7b756c; /* iron */
+  --metal-e: #5e646d; /* gunmetal */
+  --metal-f: #454a53; /* lead */
+
+  /* Type roles */
+  --type-display: 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  --type-body: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+  --type-utility: 'Cascadia Code', Consolas, 'Courier New', monospace;
+
+  /* Spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+
+  /* Shape & depth */
+  --radius-tag: 3px;
+  --radius-card: 6px;
+  --shadow-tag: 0 1px 2px rgba(15, 18, 15, 0.35);
+  --shadow-lift: 0 4px 10px rgba(15, 18, 15, 0.45);
+  --bevel: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -2px 0 rgba(0, 0, 0, 0.28);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --dur: 150ms;
+}

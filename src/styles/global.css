@@ -1,0 +1,468 @@
+/*
+ * Pickatier global styles — see tokens.css for the design rationale.
+ * Styles only existing class names from the components; no markup changes.
+ */
+
+/* ---------- Base ---------- */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--type-body);
+  color: var(--linen);
+  background:
+    radial-gradient(1100px 520px at 50% -8%, #3b4b43, transparent 65%),
+    linear-gradient(var(--felt), var(--felt-deep));
+  background-color: var(--felt);
+  background-attachment: fixed;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+h1 {
+  font-family: var(--type-display);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--linen);
+}
+
+button {
+  font-family: var(--type-body);
+  cursor: pointer;
+}
+
+input {
+  font-family: var(--type-body);
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid rgba(33, 31, 26, 0.4);
+  border-radius: var(--radius-tag);
+  padding: var(--space-2) var(--space-3);
+}
+
+input::placeholder {
+  color: var(--ink-soft);
+  opacity: 0.7;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gilt-bright);
+  outline-offset: 2px;
+}
+
+/* Primary action buttons share the gilt treatment */
+.print-button,
+.add-item-inline button,
+.new-subtopic-form button {
+  font-family: var(--type-utility);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  background: var(--gilt);
+  border: none;
+  border-radius: var(--radius-tag);
+  padding: var(--space-2) var(--space-4);
+  box-shadow: var(--bevel), var(--shadow-tag);
+  transition: background-color var(--dur) var(--ease-out), transform var(--dur) var(--ease-out);
+}
+
+.print-button:hover,
+.add-item-inline button:hover,
+.new-subtopic-form button:hover {
+  background: var(--gilt-bright);
+}
+
+.print-button:active,
+.add-item-inline button:active,
+.new-subtopic-form button:active {
+  transform: translateY(1px);
+}
+
+/* ---------- Home ---------- */
+
+.home {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-6);
+  padding: var(--space-6) var(--space-4);
+}
+
+.home h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 7vw, 4rem);
+  width: fit-content;
+  padding-bottom: var(--space-2);
+  border-bottom: 4px double var(--gilt);
+}
+
+.home__topics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: var(--space-4);
+  width: min(100%, 56rem);
+}
+
+.topic-card {
+  position: relative;
+  font-family: var(--type-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid rgba(33, 31, 26, 0.35);
+  border-radius: var(--radius-card);
+  padding: var(--space-6) var(--space-4) calc(var(--space-6) + 6px);
+  box-shadow: var(--shadow-tag);
+  overflow: hidden;
+  transition: transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out);
+}
+
+/* The ladder of worth in miniature: each card carries the S→F metal strip */
+.topic-card::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 6px;
+  background: linear-gradient(
+    to right,
+    var(--metal-s) 0 14.28%,
+    var(--metal-a) 0 28.57%,
+    var(--metal-b) 0 42.85%,
+    var(--metal-c) 0 57.14%,
+    var(--metal-d) 0 71.42%,
+    var(--metal-e) 0 85.71%,
+    var(--metal-f) 0 100%
+  );
+}
+
+.topic-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lift);
+}
+
+/* ---------- Topic screen ---------- */
+
+.topic-screen {
+  width: min(100%, 48rem);
+  margin-inline: auto;
+  padding: var(--space-6) var(--space-4);
+}
+
+.topic-screen h1 {
+  margin: 0 0 var(--space-5);
+  font-size: clamp(2rem, 6vw, 3rem);
+  width: fit-content;
+  padding-bottom: var(--space-1);
+  border-bottom: 4px double var(--gilt);
+}
+
+.subtopic-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+}
+
+.subtopic-tabs__tab {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid rgba(33, 31, 26, 0.35);
+  border-radius: var(--radius-tag);
+  padding: var(--space-2) var(--space-4);
+  box-shadow: var(--shadow-tag);
+  transition: transform var(--dur) var(--ease-out), background-color var(--dur) var(--ease-out);
+}
+
+.subtopic-tabs__tab:hover {
+  background: var(--paper-shade);
+  transform: translateY(-1px);
+}
+
+.new-subtopic-form {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.new-subtopic-form input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---------- Tier board ---------- */
+
+.tier-board {
+  width: min(100%, 68rem);
+  margin-inline: auto;
+  padding: var(--space-7) var(--space-4) var(--space-6);
+}
+
+.print-button {
+  position: fixed;
+  top: var(--space-4);
+  right: var(--space-4);
+  z-index: 10;
+}
+
+.tier-board__rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.tier-row {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  min-height: 64px;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  box-shadow: var(--shadow-tag);
+}
+
+/* Plaque metal + letter ink per tier. Light metals take ink letters with a
+   raised-engraving highlight; dark metals take linen letters cut downward. */
+.tier-row--S { --plaque: var(--metal-s); --plaque-ink: var(--ink); --engrave: 0 1px 0 rgba(255, 255, 255, 0.3); }
+.tier-row--A { --plaque: var(--metal-a); --plaque-ink: var(--ink); --engrave: 0 1px 0 rgba(255, 255, 255, 0.4); }
+.tier-row--B { --plaque: var(--metal-b); --plaque-ink: var(--ink); --engrave: 0 1px 0 rgba(255, 255, 255, 0.25); }
+.tier-row--C { --plaque: var(--metal-c); --plaque-ink: var(--ink); --engrave: 0 1px 0 rgba(255, 255, 255, 0.3); }
+.tier-row--D { --plaque: var(--metal-d); --plaque-ink: var(--paper); --engrave: 0 -1px 0 rgba(0, 0, 0, 0.4); }
+.tier-row--E { --plaque: var(--metal-e); --plaque-ink: var(--paper); --engrave: 0 -1px 0 rgba(0, 0, 0, 0.4); }
+.tier-row--F { --plaque: var(--metal-f); --plaque-ink: var(--paper); --engrave: 0 -1px 0 rgba(0, 0, 0, 0.45); }
+
+.tier-row__label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  font-family: var(--type-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--plaque-ink);
+  text-shadow: var(--engrave);
+  background: var(--plaque);
+  box-shadow: var(--bevel);
+  overflow: hidden;
+}
+
+/* The one indulgence: gold catches the light */
+.tier-row--S .tier-row__label::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255, 246, 214, 0.5) 48%,
+    transparent 62%
+  );
+  transform: translateX(-110%);
+}
+
+.tier-row--S:hover .tier-row__label::after {
+  animation: sheen 900ms var(--ease-out);
+}
+
+@keyframes sheen {
+  to {
+    transform: translateX(110%);
+  }
+}
+
+.tier-row__items {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.25);
+  transition: box-shadow var(--dur) var(--ease-out), background-color var(--dur) var(--ease-out);
+}
+
+.tier-row--over .tier-row__items {
+  background: rgba(240, 201, 106, 0.12);
+  box-shadow: inset 0 0 0 2px var(--gilt);
+}
+
+/* ---------- Item pool ---------- */
+
+.tier-board__pool {
+  margin-top: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.item-pool {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: var(--space-2);
+  min-height: 6rem;
+  padding: var(--space-3);
+  background: var(--felt-well);
+  border: 1px dashed rgba(216, 210, 194, 0.25);
+  border-radius: var(--radius-card);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.3);
+  transition: box-shadow var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out);
+}
+
+.item-pool--over {
+  border-color: var(--gilt);
+  box-shadow: inset 0 0 0 2px var(--gilt), inset 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.add-item-inline {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.add-item-inline input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---------- Item chips (paper tags) ---------- */
+
+.item-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: 0.9rem;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid rgba(33, 31, 26, 0.3);
+  border-radius: var(--radius-tag);
+  padding: var(--space-1) var(--space-2);
+  box-shadow: var(--shadow-tag);
+  cursor: grab;
+  touch-action: none;
+  transition: box-shadow var(--dur) var(--ease-out), transform var(--dur) var(--ease-out);
+}
+
+.item-chip:active {
+  cursor: grabbing;
+  box-shadow: var(--shadow-lift);
+}
+
+.item-chip__text {
+  padding-inline: var(--space-1);
+}
+
+.item-chip > button {
+  font-size: 0.8rem;
+  line-height: 1;
+  color: var(--ink-soft);
+  background: transparent;
+  border: none;
+  border-radius: 2px;
+  padding: 2px 4px;
+  opacity: 0.45;
+  transition: opacity var(--dur) var(--ease-out), background-color var(--dur) var(--ease-out);
+}
+
+.item-chip:hover > button,
+.item-chip:focus-within > button {
+  opacity: 1;
+}
+
+.item-chip > button:hover {
+  background: var(--paper-shade);
+}
+
+.item-chip--editing {
+  padding: 2px;
+}
+
+.item-chip--editing input {
+  font-size: 0.9rem;
+  padding: var(--space-1) var(--space-2);
+  border-color: var(--gilt-deep);
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 480px) {
+  .tier-board {
+    padding-inline: var(--space-2);
+  }
+
+  .tier-row {
+    grid-template-columns: 48px 1fr;
+    min-height: 56px;
+  }
+
+  .tier-row__label {
+    font-size: 1.25rem;
+  }
+
+  .print-button {
+    top: var(--space-2);
+    right: var(--space-2);
+    padding: var(--space-1) var(--space-3);
+  }
+}
+
+/* ---------- Motion preferences ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* ---------- Print harmonization ----------
+   print.css (imported after this file) owns visibility; this block keeps
+   the appraisal palette legible on paper. */
+
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .tier-board {
+    padding: 0;
+  }
+
+  .tier-row,
+  .item-chip {
+    box-shadow: none;
+  }
+
+  .tier-row__label {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    text-shadow: none;
+  }
+
+  .tier-row__items {
+    background: #fff;
+    box-shadow: none;
+    border: 1px solid var(--ink);
+    border-left: none;
+  }
+
+  .item-chip {
+    border-color: var(--ink);
+  }
+}
