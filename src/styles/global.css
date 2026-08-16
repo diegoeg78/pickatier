@@ -87,6 +87,31 @@ input::placeholder {
   transform: translateY(1px);
 }
 
+/* Back navigation reads as a quieter, on-felt control: no gilt, just
+   linen ink and a hairline border. */
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: var(--space-4);
+  font-family: var(--type-utility);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--linen);
+  background: transparent;
+  border: 1px solid rgba(216, 210, 194, 0.35);
+  border-radius: var(--radius-tag);
+  padding: var(--space-1) var(--space-3);
+  transition: color var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out),
+    background-color var(--dur) var(--ease-out);
+}
+
+.back-button:hover {
+  color: var(--gilt-bright);
+  border-color: var(--gilt);
+  background: rgba(240, 201, 106, 0.08);
+}
+
 /* ---------- Home ---------- */
 
 .home {

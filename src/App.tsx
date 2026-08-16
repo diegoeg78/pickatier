@@ -18,13 +18,22 @@ export default function App() {
   if (screen.name === 'topic') {
     return (
       <TopicScreen
+        key={screen.topicId}
         topicId={screen.topicId}
         onSelectSubtopic={(subtopicId) =>
           setScreen({ name: 'board', topicId: screen.topicId, subtopicId })
         }
+        onBack={() => setScreen({ name: 'home' })}
       />
     );
   }
 
-  return <TierBoard topicId={screen.topicId} subtopicId={screen.subtopicId} />;
+  return (
+    <TierBoard
+      key={`${screen.topicId}:${screen.subtopicId}`}
+      topicId={screen.topicId}
+      subtopicId={screen.subtopicId}
+      onBack={() => setScreen({ name: 'topic', topicId: screen.topicId })}
+    />
+  );
 }

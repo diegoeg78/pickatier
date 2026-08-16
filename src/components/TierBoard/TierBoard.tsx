@@ -12,9 +12,10 @@ import PrintButton from './PrintButton';
 interface TierBoardProps {
   topicId: string;
   subtopicId: string;
+  onBack: () => void;
 }
 
-export default function TierBoard({ topicId, subtopicId }: TierBoardProps) {
+export default function TierBoard({ topicId, subtopicId, onBack }: TierBoardProps) {
   const { getItems, getPlacement, setPlacement, addItem, editItem, deleteItem } =
     useTopicState(topicId);
 
@@ -36,6 +37,9 @@ export default function TierBoard({ topicId, subtopicId }: TierBoardProps) {
   return (
     <DndContext onDragEnd={handleDragEnd}>
       <div className="tier-board">
+        <button type="button" className="back-button" onClick={onBack}>
+          ← Subtopics
+        </button>
         <PrintButton />
         <div className="tier-board__rows">
           {TIER_IDS.map((tierId) => (
